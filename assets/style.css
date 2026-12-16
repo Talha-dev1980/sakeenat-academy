@@ -142,6 +142,20 @@ html[lang=ur] .ayah-tr{font-style:normal}
 .steps li{text-align:center;position:relative}
 .num{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--deep);border:2px solid var(--gold2);color:var(--gold2);font:1.4rem var(--display);margin-bottom:14px;position:relative}
 
+/* teacher */
+.teacher{background:var(--deep);color:#fff}
+.t-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.t-intro{font-size:1.12rem;color:#d7e4e1}
+.t-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.t-list li{display:flex;gap:12px;align-items:flex-start;color:#e6efe9}
+.t-list svg{width:20px;height:20px;color:var(--gold2);flex:none;margin-top:4px}
+.stats{display:grid;gap:16px}
+.stat{border:1.5px solid rgba(228,194,122,.4);border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.04);transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateX(6px);border-color:var(--gold2)}
+[dir=rtl] .stat:hover{transform:translateX(-6px)}
+.stat b{font:400 3rem/1 var(--display);color:var(--gold2);min-width:2.6em;direction:ltr;text-align:center}
+.stat span{color:#d7e4e1}
+
 /* pricing */
 .price-box{max-width:720px;margin:auto;background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(11,38,34,.1);padding:34px;text-align:center;border:1px solid var(--line)}
 .price-controls{display:flex;flex-direction:column;gap:14px;align-items:center}
@@ -199,6 +213,7 @@ html[lang=ur] .times h4{font-family:"Nastaliq","Naskh",sans-serif;font-weight:40
 .radios{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
 .radios legend{font-size:.88rem;color:var(--muted);margin-bottom:4px;padding:0}
 .radios label{display:flex;gap:6px;align-items:center;color:var(--ink);margin:0}
+.notice{background:#fbeaea;border:1px solid #e5b5b0;color:#7a2a22;border-radius:12px;padding:12px 14px;margin:0 0 14px;line-height:1.5}
 .consent{display:flex!important;gap:10px;align-items:flex-start;line-height:1.45}
 .consent input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--teal)}
 .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
@@ -240,6 +255,7 @@ html[lang=ur] .faq summary{font-weight:400}
   .pillars{grid-template-columns:1fr 1fr}
   .courses{grid-template-columns:1fr 1fr}
   .booking{grid-template-columns:1fr}
+  .t-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:820px){
   .hide-m{display:none}

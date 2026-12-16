@@ -50,9 +50,9 @@
     var s = state.data.settings || {};
     $$('[data-s]').forEach(function (el) { var v = s[el.getAttribute('data-s')]; if (v) el.textContent = v; });
     $$('[data-s-href]').forEach(function (el) { var v = s[el.getAttribute('data-s-href')]; if (v) el.href = 'mailto:' + v; });
+    $$('[data-if]').forEach(function (el) { el.hidden = !String(s[el.getAttribute('data-if')] || '').trim(); });
     $('#year').textContent = new Date().getFullYear();
     $('#tzName').textContent = tz.replace(/_/g, ' ');
-    $('#demoNotice').hidden = !state.demo;
   }
 
   var ICONS = { alif: 'i-alif', book: 'i-book', wave: 'i-wave', heart: 'i-heart', star: 'i-star', moon: 'i-moon' };
@@ -140,7 +140,7 @@
   /* ---------- calendar ---------- */
   var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function demoSlots() {           // same rules as the Apps Script, without bookings
-    var s = state.data.settings || {}, off = Number(s.tutor_utc_offset || 5), len = Number(s.slot_minutes || 30);
+    var s = state.data.settings || {}, off = Number(s.tutor_utc_offset || 5), len = Number(s.trial_minutes || 60);
     var ahead = Number(s.days_ahead || 14), notice = Number(s.min_notice_hours || 12) * 3600e3, now = Date.now();
     var pk = new Date(now + off * 3600e3), out = [];
     for (var d = 0; d <= ahead; d++) {
@@ -255,10 +255,36 @@
     btn.disabled = true; btn.textContent = t('f_sending') || '…';
     post(payload).then(function (j) {
       if (j.ok) { say(form, t(okKey), 'ok'); form.reset(); renderLists(); done && done(true); }
+      else if (j.error === 'male_adult') { say(form, t('male_adult_msg'), 'err'); }
       else if (j.error === 'slot_taken') { say(form, t('slot_taken'), 'err'); state.slot = null; refreshSlots(); }
       else say(form, t('trial_error'), 'err');
     }).catch(function () { say(form, t('trial_error'), 'err'); })
       .then(function () { btn.disabled = false; btn.textContent = label; });
+  }
+
+  // numbers in the teacher section count up once when they scroll into view
+  function countUp(el) {
+    var txt = el.textContent, m = txt.match(/\d+/);
+    if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var end = +m[0], start = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - start) / 1200), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = txt.replace(m[0], Math.round(end * e));
+      if (k < 1) requestAnimationFrame(step); else el.textContent = t(el.getAttribute('data-k')) || txt;
+    })(start);
+  }
+
+  // Our teacher is female: boys only under 18
+  function maleBlocked() {
+    var f = $('#bookForm'), type = (f.querySelector('input[name=student_type]:checked') || {}).value;
+    var age = Number(f.querySelector('[name=student_age]').value);
+    return type === 'boy' && age >= 18;
+  }
+  function maleCheck() {
+    var blocked = maleBlocked();
+    $('#maleNotice').hidden = !blocked;
+    $('#bookForm button[type=submit]').disabled = blocked;
+    return blocked;
   }
 
   /* ---------- events ---------- */
@@ -297,12 +323,16 @@
     $$('input[name=student_type]').forEach(function (r) {
       r.addEventListener('change', function () {
         if (r.checked && r.value === 'woman') { var s = state.data.courses.filter(function (c) { return c.audience === 'women'; })[0]; if (s) $('#courseSel').value = s.title_en; }
+        maleCheck();
       });
     });
+    $('#bookForm [name=student_age]').addEventListener('input', maleCheck);
 
     $('#bookForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var f = e.currentTarget, ok = validate(f);
+      var f = e.currentTarget;
+      if (maleCheck()) { $('#maleNotice').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      var ok = validate(f);
       if (!ok || !state.slot) { say(f, t('f_required'), 'err'); if (!state.slot) $('#dates').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       var d = formData(f);
       d.action = 'book'; d.slot = state.slot; d.local_time = fullLocal(state.slot); d.timezone = tz; d.site_language = state.lang;
@@ -335,6 +365,10 @@
         entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
       }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
       $$('.reveal').forEach(function (el) { io.observe(el); });
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+      }, { threshold: .6 });
+      $$('.count').forEach(function (el) { cio.observe(el); });
     } else $$('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 

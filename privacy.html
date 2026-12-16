@@ -35,7 +35,7 @@
   <div class="box">
     <p><b data-s="controller_name"></b><br><span data-s="controller_address"></span><br>
     Email: <a data-s="contact_email" data-s-href="contact_email" href="#"></a></p>
-    <p style="margin:0">Trading as <b data-s="academy_name"></b>. This person is the "controller" under the EU General Data Protection Regulation (GDPR).</p>
+    <p style="margin:0">Trading as <b data-s="academy_name"></b>. This company is the "controller" under the UK GDPR and, for people in the EU, the EU General Data Protection Regulation (GDPR).</p>
   </div>
 
   <h2>2. Summary</h2>
@@ -61,9 +61,10 @@
   <h2>5. Who receives your data</h2>
   <ul>
     <li><b>Our teacher</b>, who teaches from Pakistan, receives the student's first name, age, course, language and class time, so that she can teach. Pakistan has no EU "adequacy decision"; this transfer is necessary to provide the classes you request (Art. 49(1)(b) GDPR). She is bound to keep the information confidential.</li>
-    <li><b>Google</b> (Google Ireland Ltd. / Google LLC) stores the form data in Google Sheets, runs the booking script (Google Apps Script) and sends confirmation emails (Gmail). Google is certified under the EU–US Data Privacy Framework.</li>
-    <li><b>GitHub</b> (GitHub Inc., part of Microsoft) hosts this website and processes technical access data. GitHub/Microsoft is certified under the EU–US Data Privacy Framework.</li>
-    <li><b>Video app</b>: classes take place on Zoom by default (or Google Meet, WhatsApp or Skype if you prefer). The provider of the app you choose processes data under its own privacy policy.</li>
+    <li><b>Google</b> (Google Ireland Ltd. / Google LLC) stores the form data in Google Sheets, runs the booking script (Google Apps Script) and sends confirmation emails (Gmail). Google is certified under the EU–US Data Privacy Framework and its UK Extension.</li>
+    <li><b>GitHub</b> (GitHub Inc., part of Microsoft) hosts this website and processes technical access data. GitHub/Microsoft is certified under the EU–US Data Privacy Framework and its UK Extension.</li>
+    <li><b>Video app</b>: classes take place on Zoom by default (or Google Meet or WhatsApp video if you prefer). The provider of the app you choose processes data under its own privacy policy.</li>
+    <li><b>Facebook, Instagram and Messenger</b> (Meta Platforms Ireland Ltd.): if you contact us there, your messages are processed by Meta under its own privacy policy. For our Facebook page statistics, we and Meta are joint controllers; Meta's Page Insights Addendum sets out who is responsible for what.</li>
   </ul>
   <p>We do not share your data with anyone else unless the law requires it.</p>
 
@@ -86,12 +87,14 @@
   <h2>10. Changes</h2>
   <p>We may update this policy when our services change. The date at the top shows the latest version.</p>
 
-  <h1 id="imprint" style="margin-top:2em">Imprint</h1>
-  <p class="box">Information according to § 5 ECG / § 25 MedienG (Austria) and § 5 DDG (Germany):<br><br>
-    Owner and responsible for content: <b data-s="controller_name"></b><br>
-    Address: <span data-s="controller_address"></span><br>
+  <h1 id="imprint" style="margin-top:2em">Company information</h1>
+  <p class="box">
+    <b data-s="controller_name"></b>, trading as <span data-s="academy_name"></span><br>
+    Registered office: <span data-s="controller_address"></span><br>
+    <span data-if="company_number">Registered in <span data-s="company_registered_in"></span>, company number <span data-s="company_number"></span><br></span>
+    <span data-if="ico_number">ICO registration number: <span data-s="ico_number"></span><br></span>
     Email: <a data-s="contact_email" data-s-href="contact_email" href="#"></a><br>
-    Business: online Quran and Islamic studies classes (<span data-s="academy_name"></span>)</p>
+    Business: online Quran and Islamic studies classes</p>
 </main>
 
 <footer class="foot"><p class="copy">© <span id="y"></span> <span data-s="academy_name"></span></p></footer>
@@ -103,6 +106,7 @@
   function fill(s){
     document.querySelectorAll('[data-s]').forEach(function(el){ if(s[el.dataset.s]) el.textContent=s[el.dataset.s]; });
     document.querySelectorAll('[data-s-href]').forEach(function(el){ if(s[el.dataset.sHref]) el.href='mailto:'+s[el.dataset.sHref]; });
+    document.querySelectorAll('[data-if]').forEach(function(el){ el.hidden=!String(s[el.dataset.if]||'').trim(); });
   }
   var s=Object.assign({},window.SK_DEFAULTS.settings);
   try{ var c=JSON.parse(localStorage.getItem('sk_data')); if(c&&c.data&&c.data.settings) Object.assign(s,c.data.settings); }catch(e){}

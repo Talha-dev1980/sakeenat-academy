@@ -25,6 +25,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#mission" data-k="nav_mission">Our mission</a>
+      <a href="#teacher" data-k="nav_teacher">Teacher</a>
       <a href="#courses" data-k="nav_courses">Courses</a>
       <a href="#pricing" data-k="nav_pricing">Fees</a>
       <a href="#faq" data-k="nav_faq">FAQ</a>
@@ -124,6 +125,28 @@
     </div>
   </section>
 
+  <section class="sec teacher" id="teacher">
+    <div class="wrap">
+      <div class="t-grid">
+        <div class="t-text reveal">
+          <h2 data-k="teacher_title">Meet your teacher</h2>
+          <p class="t-intro" data-k="teacher_intro"></p>
+          <ul class="t-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-k="teacher_p1"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-k="teacher_p2"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-k="teacher_p3"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-k="teacher_p4"></span></li>
+          </ul>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b class="count" data-k="stat_years_n">14</b><span data-k="stat_years"></span></div>
+          <div class="stat"><b class="count" data-k="stat_children_n">35</b><span data-k="stat_children"></span></div>
+          <div class="stat"><b class="count" data-k="stat_score_n">95%</b><span data-k="stat_score"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="courses">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -187,7 +210,6 @@
         <h2 data-k="trial_title">Book your free trial week</h2>
         <p><span data-k="trial_sub"></span> <b id="tzName"></b></p>
       </div>
-      <p class="demo" id="demoNotice" data-k="demo_notice" hidden></p>
       <div class="booking reveal">
         <div class="cal">
           <h3 data-k="trial_pick_day"></h3>
@@ -207,12 +229,14 @@
             <label><span data-k="f_age"></span> *<input name="student_age" type="number" min="3" max="99" required inputmode="numeric"></label>
           </div>
           <fieldset class="radios"><legend data-k="f_type"></legend>
-            <label><input type="radio" name="student_type" value="child" checked> <span data-k="type_child"></span></label>
+            <label><input type="radio" name="student_type" value="girl" checked> <span data-k="type_girl"></span></label>
+            <label><input type="radio" name="student_type" value="boy"> <span data-k="type_boy"></span></label>
             <label><input type="radio" name="student_type" value="woman"> <span data-k="type_woman"></span></label>
           </fieldset>
+          <p class="notice" id="maleNotice" role="alert" data-k="male_adult_msg" hidden></p>
           <div class="grid3">
             <label><span data-k="f_course"></span> *<select name="course" required id="courseSel"></select></label>
-            <label><span data-k="f_lang"></span><select name="language" data-list="languages"></select></label>
+            <label><span data-k="f_medium"></span><select name="language" data-list="languages"></select></label>
             <label><span data-k="f_platform"></span><select name="platform" data-list="platforms"></select></label>
           </div>
           <label><span data-k="f_notes"></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
@@ -260,7 +284,7 @@
     <div><b data-s="academy_name">Sakeenat Academy</b><p data-k="footer_text"></p></div>
     <div><a data-s-href="contact_email" data-s="contact_email" href="#"></a><br><a href="privacy.html" data-k="footer_privacy">Privacy Policy & Imprint</a></div>
   </div>
-  <p class="copy">© <span id="year"></span> <span data-s="academy_name">Sakeenat Academy</span></p>
+  <p class="copy">© <span id="year"></span> <span data-s="academy_name">Sakeenat Academy</span> · a service of <span data-s="controller_name"></span><span data-if="company_number">, registered in <span data-s="company_registered_in"></span>, company no. <span data-s="company_number"></span></span></p>
 </footer>
 
 <a class="float-cta" href="#trial" id="floatCta" data-k="cta_trial">Free trial week</a>
